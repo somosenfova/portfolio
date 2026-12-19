@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <script>document.documentElement.classList.add('js')</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENFOVA | Marketing Digital, Diseño Gráfico & Audiovisual</title>
+    
+    <!-- Meta etiquetas para vista previa en WhatsApp y Redes Sociales -->
+    <meta property="og:title" content="ENFOVA | Marketing Digital, Diseño Gráfico & Audiovisual">
+    <meta property="og:description" content="Elevamos tu marca en el ecosistema digital. Servicios profesionales de Marketing Digital, Diseño Gráfico y Producción Audiovisual.">
+    <meta property="og:image" content="https://daroleandro.github.io/portfolio-daroleandro/img/og-image.jpg">
+    <meta property="og:url" content="https://daroleandro.github.io/portfolio-daroleandro/">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ENFOVA | Marketing Digital, Diseño Gráfico & Audiovisual">
+    <meta name="twitter:description" content="Elevamos tu marca en el ecosistema digital. Servicios profesionales de Marketing Digital, Diseño Gráfico y Producción Audiovisual.">
+    <meta name="twitter:image" content="https://daroleandro.github.io/portfolio-daroleandro/img/og-image.jpg">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#061A3D',      /* Azul noche ENFOVA */
+                            card: '#0B2557',      /* Fondo de tarjetas */
+                            line: '#14397A',      /* Bordes */
+                            accent: '#1E88F0',    /* Azul ENFOVA */
+                            accentHover: '#1670CC',
+                            sky: '#4FD0FF'        /* Celeste de acento */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-poppins{font-family:'Poppins',sans-serif}
+        html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+        html.js .reveal.in{opacity:1;transform:none}
+        .glow-line{height:1px;background:linear-gradient(90deg,transparent,rgba(79,208,255,.55),transparent);box-shadow:0 0 18px rgba(79,208,255,.35)}
+        /* ====== Fondo animado ====== */
+        .hero-anim{background:linear-gradient(125deg,#061A3D 0%,#0B3A8A 32%,#1E88F0 58%,#0B3A8A 80%,#061A3D 100%);background-size:300% 300%;animation:gradShift 18s ease-in-out infinite}
+        .dark-anim{background:linear-gradient(125deg,#061A3D 0%,#0B2D6B 45%,#0B3A8A 70%,#061A3D 100%);background-size:260% 260%;animation:gradShift 22s ease-in-out infinite}
+        @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        .fx-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+        .fx-ico{position:absolute;color:#7FD6FF;opacity:.32;filter:drop-shadow(0 0 14px rgba(79,208,255,.45))}
+        .fx-ico.f1{animation:float1 9s ease-in-out infinite}
+        .fx-ico.f2{animation:float2 11s ease-in-out infinite}
+        .fx-ico.f3{animation:float3 13s ease-in-out infinite}
+        @keyframes float1{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-26px) rotate(6deg)}}
+        @keyframes float2{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(22px) rotate(-5deg)}}
+        @keyframes float3{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(10px,-18px) rotate(7deg)}66%{transform:translate(-8px,12px) rotate(-6deg)}}
+        .ring{position:absolute;border-radius:9999px;border:1.5px solid rgba(127,214,255,.35);animation:ringPulse 6s ease-out infinite}
+        .ring.r1{width:420px;height:420px;right:-140px;top:-140px}
+        .ring.r2{width:420px;height:420px;right:-140px;top:-140px;animation-delay:2s}
+        .ring.r3{width:420px;height:420px;right:-140px;top:-140px;animation-delay:4s}
+        .ring.q1{width:360px;height:360px;left:-130px;bottom:-130px;animation-delay:1s}
+        .ring.q2{width:360px;height:360px;left:-130px;bottom:-130px;animation-delay:3.5s}
+        @keyframes ringPulse{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+        @media (prefers-reduced-motion:reduce){.hero-anim,.dark-anim,.fx-ico,.ring{animation:none}}
+    </style>
+    <script>
+        // Función inteligente para evitar imágenes rotas probando múltiples extensiones automáticamente
+        function handleImageError(img, baseName) {
+            const attempts = img.dataset.attempts ? parseInt(img.dataset.attempts) : 0;
+            const extensions = ['.jpeg', '.jpg', '.JPG', '.JPEG', '.png', '.PNG'];
+            
+            if (attempts < extensions.length) {
+                img.dataset.attempts = attempts + 1;
+                img.src = 'img/' + baseName + extensions[attempts];
+            }
+        }
+
+        // Visor de Imágenes (Lightbox)
+        function openLightbox(imgSrc, title) {
+            const modal = document.getElementById('lightbox-modal');
+            const modalImg = document.getElementById('lightbox-img');
+            const modalTitle = document.getElementById('lightbox-title');
+            
+            modalImg.src = imgSrc;
+            modalTitle.textContent = title;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Visor de Videos / Reels
+        function openVideoModal(videoSrc, title) {
+            const modal = document.getElementById('video-modal');
+            const modalVideo = document.getElementById('modal-video');
+            const modalSource = document.getElementById('modal-video-source');
+            const modalTitle = document.getElementById('video-title');
+            
+            modalSource.src = videoSrc;
+            modalVideo.load();
+            modalTitle.textContent = title;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            modalVideo.play();
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            const modalVideo = document.getElementById('modal-video');
+            modalVideo.pause();
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-slate-100 antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/90 backdrop-blur-md border-b border-brand-line/60">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <img src="img/logo.png" onerror="handleImageError(this, 'logo')" alt="ENFOVA Logo" class="h-6 md:h-8 w-auto object-contain">
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#sobre-mi" class="hover:text-brand-accent transition">Sobre nosotros</a>
+                <a href="#servicios" class="hover:text-brand-accent transition">Servicios</a>
+                <a href="#portafolio" class="hover:text-brand-accent transition">Portafolio Gráfico</a>
+                <a href="#audiovisual" class="hover:text-brand-accent transition">Reels & Audiovisual</a>
+                <a href="#contacto" class="px-5 py-2.5 rounded-full bg-brand-accent text-white font-semibold hover:bg-brand-accentHover transition shadow-lg shadow-brand-accent/30">Contacto</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-card border-b border-brand-line px-6 py-4 space-y-3">
+            <a href="#sobre-mi" class="block text-slate-300 hover:text-white">Sobre mi</a>
+            <a href="#servicios" class="block text-slate-300 hover:text-white">Servicios</a>
+            <a href="#portafolio" class="block text-slate-300 hover:text-white">Portafolio Gráfico</a>
+            <a href="#audiovisual" class="block text-slate-300 hover:text-white">Reels & Audiovisual</a>
+            <a href="#contacto" class="block text-brand-accent font-semibold">Contacto</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-28 md:pt-32 pb-0 overflow-hidden hero-anim">
+        <div class="fx-layer" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="ring q1"></span><span class="ring q2"></span><svg class="fx-ico f1 " style="left:3%;top:14%;width:64px;height:64px;animation-delay:0s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20C5 15 3 11 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 11 19 15 12 20Z"/></svg><svg class="fx-ico f2 hidden md:block" style="left:11%;top:40%;width:52px;height:52px;animation-delay:1.2s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M8 10h8M8 13h5"/></svg><svg class="fx-ico f3 " style="left:4%;top:66%;width:58px;height:58px;animation-delay:2.4s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3.5 15h16"/></svg><svg class="fx-ico f2 hidden md:block" style="left:13%;top:84%;width:48px;height:48px;animation-delay:0.6s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3Z"/></svg><svg class="fx-ico f2 " style="right:4%;top:12%;width:68px;height:68px;animation-delay:0.8s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3Z"/></svg><svg class="fx-ico f3 hidden md:block" style="right:12%;top:38%;width:54px;height:54px;animation-delay:1.8s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 3 7-9"/><path d="M15 7h5v5"/></svg><svg class="fx-ico f1 " style="right:3%;top:62%;width:60px;height:60px;animation-delay:0.3s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7"/></svg><svg class="fx-ico f3 hidden md:block" style="right:12%;top:84%;width:46px;height:46px;animation-delay:2.2s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></svg><svg class="fx-ico f3 hidden md:block" style="left:22%;top:6%;width:40px;height:40px;animation-delay:3s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><svg class="fx-ico f1 hidden md:block" style="right:22%;top:8%;width:38px;height:38px;animation-delay:1.4s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></svg></div>
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] bg-brand-accent/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-4 items-center">
+            <div class="text-center md:text-left reveal pb-16 md:pb-24">
+                <span class="inline-block px-4 py-1.5 rounded-full border border-sky-300/30 bg-white/5 text-sky-200 text-xs font-semibold tracking-widest uppercase">Marketing digital · Diseño gráfico · Audiovisual</span>
+                <h1 class="font-poppins font-extrabold uppercase text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tighter text-white mt-6">
+                    Tu marca<br><span class="normal-case font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-200 to-brand-sky">en foco.</span>
+                </h1>
+                <p class="mt-6 text-lg md:text-xl text-slate-300 max-w-xl mx-auto md:mx-0">
+                    Marketing Digital, Diseño Gráfico y Producción Audiovisual orientados a conectar, fidelizar y convertir.
+                </p>
+                <div class="mt-9 flex flex-col sm:flex-row items-center md:items-start justify-center md:justify-start gap-4">
+                    <a href="https://wa.me/5493794140133" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-accent text-white font-bold hover:bg-brand-accentHover transition shadow-xl shadow-brand-accent/30 flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> ESCRIBIME POR WHATSAPP
+                    </a>
+                    <a href="#portafolio" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/5 border border-sky-300/30 text-slate-100 font-bold hover:bg-white/10 transition">
+                        Ver Portafolio
+                    </a>
+                </div>
+            </div>
+            <div class="relative h-[380px] md:h-[640px] flex items-end justify-center reveal">
+                <svg class="absolute left-1/2 -translate-x-1/2 bottom-6 w-[110%] max-w-none opacity-[.14]" viewBox="1140 90 210 148"><path fill="#FFFFFF" d="M1228 100H1260L1342 231H1297L1244 147L1192 231H1147Z"/><path d="M1212 231L1244 178L1277 231Z" fill="#4FD0FF"/></svg>
+                <img src="img/daro-recorte.png" alt="Daro Leandro - ENFOVA" class="relative z-10 h-full w-auto object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,8,30,.5)]">
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE MI -->
+    <div class="glow-line"></div>
+    <section id="sobre-mi" class="py-24 bg-[#0A2B66] border-t border-brand-line/50">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-brand-accent text-xs font-semibold tracking-wide uppercase mb-3 block">Trayectoria & Experiencia</span>
+                <h2 class="font-poppins uppercase text-3xl md:text-5xl font-extrabold tracking-tight text-white">Sobre mi</h2>
+            </div>
+            <div class="bg-brand-card border border-brand-line rounded-3xl p-8 md:p-12 shadow-2xl flex flex-col md:flex-row items-center gap-8">
+                <!-- Foto de Daro Leandro -->
+                <div class="flex-shrink-0 flex justify-center">
+                    <div class="relative w-64 md:w-80"><svg class="absolute inset-0 m-auto w-[120%] max-w-none opacity-[.12]" viewBox="1140 90 210 148"><path fill="#FFFFFF" d="M1228 100H1260L1342 231H1297L1244 147L1192 231H1147Z"/><path d="M1212 231L1244 178L1277 231Z" fill="#4FD0FF"/></svg><img src="img/daro-recorte.png" alt="Daro Leandro" class="relative z-10 w-full object-contain drop-shadow-2xl"></div>
+                </div>
+                <!-- Texto de Biografía -->
+                <div class="space-y-6 text-slate-300 leading-relaxed text-lg">
+                    <p class="font-medium text-white text-xl">
+                        Me especializo en gestión de redes sociales, fotografía, diseño gráfico y producción audiovisual para ayudarte a conectar con tu audiencia y hacer crecer tu marca.
+                    </p>
+                    <div class="border-t border-brand-line pt-6">
+                        <p>
+                            Soy <strong class="text-white font-bold">Daro Leandro</strong>, Profesional en Comunicación Audiovisual y Digital con más de 8 años de experiencia en gestión de redes sociales, creación de contenido, edición de video, diseño gráfico y campañas publicitarias en Meta Ads.
+                        </p>
+                        <p class="mt-4">
+                            Tengo experiencia en organismos públicos y privados, medios de comunicación y turismo (participando en la organización y experiencias de viaje) , lo que me otorga una visión estratégica y comercial 100% real y orientada a resultados.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center reveal">
+                <div class="rounded-2xl bg-white/5 border border-sky-300/20 py-6"><div class="font-poppins font-extrabold text-4xl text-white">+8</div><div class="mt-1 text-sm text-slate-300">años de experiencia</div></div>
+                <div class="rounded-2xl bg-white/5 border border-sky-300/20 py-6"><div class="font-poppins font-extrabold text-4xl text-white">3</div><div class="mt-1 text-sm text-slate-300">áreas: marketing, diseño y audiovisual</div></div>
+                <div class="rounded-2xl bg-white/5 border border-sky-300/20 py-6"><div class="font-poppins font-extrabold text-2xl text-white leading-[2.6rem]">Corrientes</div><div class="mt-1 text-sm text-slate-300">Argentina · trabajo remoto</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS / PILARES -->
+    <div class="glow-line"></div>
+    <section id="servicios" class="py-24 border-t border-brand-line/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-poppins uppercase text-3xl md:text-5xl font-extrabold tracking-tight text-white">Mis Servicios</h2>
+                <p class="mt-4 text-slate-400">Soluciones profesionales diseñadas para potenciar la presencia y autoridad de tu marca.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="p-8 rounded-2xl bg-brand-card border border-brand-line hover:border-brand-sky/60 hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(79,208,255,.22)] transition duration-300 group reveal">
+                    <div class="w-16 h-16 rounded-full bg-brand-accent/15 text-brand-sky shadow-[0_0_24px_rgba(79,208,255,.25)] flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-accent group-hover:text-white transition">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Community Manager</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Gestión integral de redes sociales, planificación de grillas de contenidos, interacción con la comunidad y estrategia de marca.</p>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="p-8 rounded-2xl bg-brand-card border border-brand-line hover:border-brand-sky/60 hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(79,208,255,.22)] transition duration-300 group reveal">
+                    <div class="w-16 h-16 rounded-full bg-brand-accent/15 text-brand-sky shadow-[0_0_24px_rgba(79,208,255,.25)] flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-accent group-hover:text-white transition">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Diseño Gráfico</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Creación de piezas visuales de alto impacto, flyers comerciales, identidad corporativa y material publicitario para redes y medios.</p>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="p-8 rounded-2xl bg-brand-card border border-brand-line hover:border-brand-sky/60 hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(79,208,255,.22)] transition duration-300 group reveal">
+                    <div class="w-16 h-16 rounded-full bg-brand-accent/15 text-brand-sky shadow-[0_0_24px_rgba(79,208,255,.25)] flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-accent group-hover:text-white transition">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Audiovisual & Edición</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Producción y edición profesional de videos dinámicos para Reels, TikTok y YouTube con corrección de color y ritmo visual.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTAFOLIO / DISEÑO GRÁFICO -->
+    <div class="glow-line"></div>
+    <section id="portafolio" class="py-24 bg-[#0A2B66] border-t border-brand-line/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-accent text-xs font-semibold tracking-wide uppercase mb-3 block">Trabajos Realizados</span>
+                <h2 class="font-poppins uppercase text-3xl md:text-5xl font-extrabold tracking-tight text-white">Galería de Diseño Gráfico</h2>
+                <p class="mt-4 text-slate-400">Hacé clic en cualquier flyer para ampliarlo a pantalla completa.</p>
+            </div>
+
+            <!-- Botones de Filtrado -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterSelection('all')" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-brand-accent text-white transition shadow-md">Todos</button>
+                <button onclick="filterSelection('salud')" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-brand-card border border-brand-line text-slate-300 hover:bg-brand-line/40 transition">Salud</button>
+                <button onclick="filterSelection('turismo')" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-brand-card border border-brand-line text-slate-300 hover:bg-brand-line/40 transition">Turismo</button>
+                <button onclick="filterSelection('inmobiliaria')" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-brand-card border border-brand-line text-slate-300 hover:bg-brand-line/40 transition">Inmobiliaria</button>
+            </div>
+
+            <!-- Grilla de Trabajos -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Item 1: Salud -->
+                <div class="portfolio-item salud bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openLightbox('img/parotida.jpeg', 'Cáncer de Parótida - Dra. Ayala')" class="h-80 overflow-hidden bg-slate-950/80 p-3 relative cursor-pointer flex items-center justify-center">
+                        <img src="img/parotida.jpeg" onerror="handleImageError(this, 'parotida')" alt="Cáncer de Parótida - Dra. Ayala" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-cyan-400 text-xs font-bold border border-cyan-500/30">Salud</span>
+                        <div class="absolute inset-0 bg-brand-accent/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-brand-dark/80 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Cáncer de Parótida</h3>
+                            <p class="text-slate-400 text-sm">Diseño de flyer médico e informativo para Dra. Ayala (Cirugía de Cabeza y Cuello).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Turismo -->
+                <div class="portfolio-item turismo bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openLightbox('img/mendoza.jpeg', 'Sorteo Viaje a Mendoza y Chile')" class="h-80 overflow-hidden bg-slate-950/80 p-3 relative cursor-pointer flex items-center justify-center">
+                        <img src="img/mendoza.jpeg" onerror="handleImageError(this, 'mendoza')" alt="Sorteo Día de la Madre - Correntur" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-brand-sky text-xs font-bold border border-brand-sky/30">Turismo</span>
+                        <div class="absolute inset-0 bg-brand-accent/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-brand-dark/80 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Sorteo Viaje a Mendoza y Chile</h3>
+                            <p class="text-slate-400 text-sm">Pieza promocional de alto impacto visual para Correntur y Turismo para Todos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Salud -->
+                <div class="portfolio-item salud bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openLightbox('img/desahogarse.jpeg', 'Beneficios de Desahogarse - ICR')" class="h-80 overflow-hidden bg-slate-950/80 p-3 relative cursor-pointer flex items-center justify-center">
+                        <img src="img/desahogarse.jpeg" onerror="handleImageError(this, 'desahogarse')" alt="Beneficios de desahogarse - ICR" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-cyan-400 text-xs font-bold border border-cyan-500/30">Salud</span>
+                        <div class="absolute inset-0 bg-brand-accent/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-brand-dark/80 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Beneficios de Desahogarse</h3>
+                            <p class="text-slate-400 text-sm">Gráfica institucional de bienestar para Instituto del Cuidado del Riñón.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4: Salud -->
+                <div class="portfolio-item salud bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openLightbox('img/frio.jpeg', 'Frío, Presión Arterial y Riñones')" class="h-80 overflow-hidden bg-slate-950/80 p-3 relative cursor-pointer flex items-center justify-center">
+                        <img src="img/frio.jpeg" onerror="handleImageError(this, 'frio')" alt="Frío, presión arterial y riñones" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-cyan-400 text-xs font-bold border border-cyan-500/30">Salud</span>
+                        <div class="absolute inset-0 bg-brand-accent/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-brand-dark/80 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Frío, Presión Arterial y Riñones</h3>
+                            <p class="text-slate-400 text-sm">Flyer educativo de prevención en temporada de bajas temperaturas (ICR).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5: Inmobiliaria -->
+                <div class="portfolio-item inmobiliaria bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openLightbox('img/aguara.jpeg', 'Complejo Cabañas Aguara Cuá')" class="h-80 overflow-hidden bg-slate-950/80 p-3 relative cursor-pointer flex items-center justify-center">
+                        <img src="img/aguara.jpeg" onerror="handleImageError(this, 'aguara')" alt="Complejo Cabañas Aguara Cua" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-blue-300 text-xs font-bold border border-blue-300/30">Inmobiliaria</span>
+                        <div class="absolute inset-0 bg-brand-accent/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-brand-dark/80 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Complejo "Aguara Cuá" en Venta</h3>
+                            <p class="text-slate-400 text-sm">Flyer comercial con mapa de ubicación y especificaciones para Maucci & Asociados.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6: Salud -->
+                <div class="portfolio-item salud bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openLightbox('img/camila.jpeg', 'Reconocimiento Profesional - Dra. Camila Lobato')" class="h-80 overflow-hidden bg-slate-950/80 p-3 relative cursor-pointer flex items-center justify-center">
+                        <img src="img/camila.jpeg" onerror="handleImageError(this, 'camila')" alt="Dra. Camila Lobato MAAC" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-cyan-400 text-xs font-bold border border-cyan-500/30">Salud</span>
+                        <div class="absolute inset-0 bg-brand-accent/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-brand-dark/80 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Reconocimiento Profesional</h3>
+                            <p class="text-slate-400 text-sm">Post institucional de felicitaciones por certificación MAAC de la Dra. Camila Lobato.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 7: Turismo -->
+                <div class="portfolio-item turismo bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openLightbox('img/caribe.jpeg', 'Crucero Caribe sin Visa')" class="h-80 overflow-hidden bg-slate-950/80 p-3 relative cursor-pointer flex items-center justify-center">
+                        <img src="img/caribe.jpeg" onerror="handleImageError(this, 'caribe')" alt="Crucero Caribe sin visa" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-brand-sky text-xs font-bold border border-brand-sky/30">Turismo</span>
+                        <div class="absolute inset-0 bg-brand-accent/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-brand-dark/80 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Crucero Caribe sin Visa</h3>
+                            <p class="text-slate-400 text-sm">Gráfica comercial de tarifas y fechas para paquete internacional.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 8: Turismo -->
+                <div class="portfolio-item turismo bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openLightbox('img/aaavyt.jpeg', 'AAAVYT Nordeste - Agencias Socias')" class="h-80 overflow-hidden bg-slate-950/80 p-3 relative cursor-pointer flex items-center justify-center">
+                        <img src="img/aaavyt.jpeg" onerror="handleImageError(this, 'aaavyt')" alt="AAAVYT Nordeste" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-brand-sky text-xs font-bold border border-brand-sky/30">Turismo</span>
+                        <div class="absolute inset-0 bg-brand-accent/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-brand-dark/80 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">AAAVYT Nordeste - Agencias Socias</h3>
+                            <p class="text-slate-400 text-sm">Flyer institucional con código QR para directorio de agencias de viajes asociadas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 9: Turismo -->
+                <div class="portfolio-item turismo bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openLightbox('img/camboriu.jpeg', 'Paquete Camboriú')" class="h-80 overflow-hidden bg-slate-950/80 p-3 relative cursor-pointer flex items-center justify-center">
+                        <img src="img/camboriu.jpeg" onerror="handleImageError(this, 'camboriu')" alt="Camboriu Correntur" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-brand-sky text-xs font-bold border border-brand-sky/30">Turismo</span>
+                        <div class="absolute inset-0 bg-brand-accent/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-brand-dark/80 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Paquete Camboriú</h3>
+                            <p class="text-slate-400 text-sm">Gráfica detallada de salidas, hotel, servicios y tarifas por temporada para Correntur.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE VIDEOS / REELS -->
+    <div class="glow-line"></div>
+    <section id="audiovisual" class="py-24 border-t border-brand-line/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-accent text-xs font-semibold tracking-wide uppercase mb-3 block">Producción Audiovisual</span>
+                <h2 class="font-poppins uppercase text-3xl md:text-5xl font-extrabold tracking-tight text-white">Galería de Reels & Edición</h2>
+                <p class="mt-4 text-slate-400">Hacé clic en cualquier video para reproducirlo en pantalla completa.</p>
+            </div>
+
+            <!-- Grilla de Videos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Reel 1 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openVideoModal('videos/reel1.mp4', 'Edición & Dinámica para Redes')" class="h-96 overflow-hidden bg-slate-950 relative cursor-pointer flex items-center justify-center">
+                        <img src="videos/reel1-poster.jpg" onerror="this.src='img/parotida.jpeg'" alt="Reel 1 Poster" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-brand-accent text-white flex items-center justify-center text-xl shadow-xl group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-brand-sky text-xs font-bold border border-brand-sky/30">Reel #1</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Edición & Dinámica para Redes</h3>
+                            <p class="text-slate-400 text-sm">Producción audiovisual optimizada para retención y engagement.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reel 2 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openVideoModal('videos/reel2.mp4', 'Contenido Institucional de Salud')" class="h-96 overflow-hidden bg-slate-950 relative cursor-pointer flex items-center justify-center">
+                        <img src="videos/reel2-poster.jpg" onerror="this.src='img/camila.jpeg'" alt="Reel 2 Poster" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-brand-accent text-white flex items-center justify-center text-xl shadow-xl group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-cyan-400 text-xs font-bold border border-cyan-500/30">Reel #2</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Contenido Institucional de Salud</h3>
+                            <p class="text-slate-400 text-sm">Edición profesional enfocada en claridad, ritmo y profesionalismo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reel 3 -->
+                <div class="bg-brand-card rounded-2xl overflow-hidden border border-brand-line group hover:border-brand-accent/50 transition duration-300 flex flex-col">
+                    <div onclick="openVideoModal('videos/reel3.mp4', 'Turismo & Experiencias')" class="h-96 overflow-hidden bg-slate-950 relative cursor-pointer flex items-center justify-center">
+                        <img src="videos/reel3-poster.jpg" onerror="this.src='img/mendoza.jpeg'" alt="Reel 3 Poster" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-brand-accent text-white flex items-center justify-center text-xl shadow-xl group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-md text-brand-sky text-xs font-bold border border-brand-sky/30">Reel #3</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Turismo & Experiencias</h3>
+                            <p class="text-slate-400 text-sm">Montaje dinámico con corrección de color avanzada y transiciones fluidas.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <div class="glow-line"></div>
+    <section id="contacto" class="py-24 border-t border-brand-line/50 relative overflow-hidden dark-anim">
+        <div class="fx-layer" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="ring q1"></span><span class="ring q2"></span><svg class="fx-ico f1 " style="left:3%;top:14%;width:64px;height:64px;animation-delay:0s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20C5 15 3 11 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 11 19 15 12 20Z"/></svg><svg class="fx-ico f2 hidden md:block" style="left:11%;top:40%;width:52px;height:52px;animation-delay:1.2s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M8 10h8M8 13h5"/></svg><svg class="fx-ico f3 " style="left:4%;top:66%;width:58px;height:58px;animation-delay:2.4s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3.5 15h16"/></svg><svg class="fx-ico f2 hidden md:block" style="left:13%;top:84%;width:48px;height:48px;animation-delay:0.6s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3Z"/></svg><svg class="fx-ico f2 " style="right:4%;top:12%;width:68px;height:68px;animation-delay:0.8s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3Z"/></svg><svg class="fx-ico f3 hidden md:block" style="right:12%;top:38%;width:54px;height:54px;animation-delay:1.8s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 3 7-9"/><path d="M15 7h5v5"/></svg><svg class="fx-ico f1 " style="right:3%;top:62%;width:60px;height:60px;animation-delay:0.3s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7"/></svg><svg class="fx-ico f3 hidden md:block" style="right:12%;top:84%;width:46px;height:46px;animation-delay:2.2s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></svg><svg class="fx-ico f3 hidden md:block" style="left:22%;top:6%;width:40px;height:40px;animation-delay:3s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><svg class="fx-ico f1 hidden md:block" style="right:22%;top:8%;width:38px;height:38px;animation-delay:1.4s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></svg></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <h2 class="font-poppins uppercase text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-6">¿Listo para impulsar tu marca?</h2>
+            <p class="text-slate-400 text-lg mb-10 max-w-xl mx-auto">
+                Hablemos sobre tus objetivos y llevemos tu estrategia digital al siguiente nivel.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://wa.me/5493794140133" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-accent text-white font-bold hover:bg-brand-accentHover transition shadow-xl shadow-brand-accent/30 flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> ESCRIBIME POR WHATSAPP
+                </a>
+                <a href="https://instagram.com/somosenfova" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-card border border-brand-line text-slate-200 font-bold hover:bg-brand-line/40 transition flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-instagram text-xl"></i> @somosenfova
+                </a>
+                <a href="https://www.facebook.com" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-card border border-brand-line text-slate-200 font-bold hover:bg-brand-line/40 transition flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-facebook text-xl"></i> ENFOVA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-brand-line bg-brand-dark text-center text-sm text-slate-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center justify-center md:justify-start gap-3">
+                <img src="img/logo.png" onerror="handleImageError(this, 'logo')" alt="ENFOVA Logo" class="h-5 w-auto object-contain">
+                <p>&copy; 2026 ENFOVA. Todos los derechos reservados.</p>
+            </div>
+            <div class="flex items-center gap-6 justify-center">
+                <a href="https://instagram.com/somosenfova" target="_blank" class="hover:text-brand-accent transition"><i class="fa-brands fa-instagram text-lg"></i></a>
+                <a href="https://wa.me/5493794140133" target="_blank" class="hover:text-brand-accent transition"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+                <a href="https://www.facebook.com" target="_blank" class="hover:text-brand-accent transition"><i class="fa-brands fa-facebook text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL (VISOR DE IMÁGENES) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 md:p-8" onclick="closeLightbox()">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-2xl bg-brand-card/80 hover:bg-brand-accent w-12 h-12 rounded-full flex items-center justify-center transition border border-brand-line shadow-2xl z-50">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="relative max-w-5xl max-h-[85vh] w-full h-full flex flex-col items-center justify-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Flyer ampliado" class="max-h-[75vh] max-w-full object-contain rounded-xl shadow-2xl border border-brand-line">
+            <p id="lightbox-title" class="mt-4 text-white text-lg font-bold tracking-wide text-center bg-brand-card/90 px-6 py-2.5 rounded-xl border border-brand-line"></p>
+        </div>
+    </div>
+
+    <!-- VIDEO MODAL (VISOR DE REELS) -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 md:p-8" onclick="closeVideoModal()">
+        <button onclick="closeVideoModal()" class="absolute top-6 right-6 text-white text-2xl bg-brand-card/80 hover:bg-brand-accent w-12 h-12 rounded-full flex items-center justify-center transition border border-brand-line shadow-2xl z-50">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="relative max-w-2xl max-h-[85vh] w-full h-full flex flex-col items-center justify-center" onclick="event.stopPropagation()">
+            <video id="modal-video" controls class="max-h-[70vh] max-w-full rounded-xl shadow-2xl border border-brand-line bg-black">
+                <source id="modal-video-source" src="" type="video/mp4">
+                Tu navegador no soporta la reproducción de video.
+            </video>
+            <p id="video-title" class="mt-4 text-white text-lg font-bold tracking-wide text-center bg-brand-card/90 px-6 py-2.5 rounded-xl border border-brand-line"></p>
+        </div>
+    </div>
+
+    <!-- Scripts de interactividad y filtros -->
+    <script>
+        // Menú móvil
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Filtro de categorías del portafolio gráfico
+        function filterSelection(c) {
+            let x = document.getElementsByClassName("portfolio-item");
+            if (c == "all") c = "";
+            for (let i = 0; i < x.length; i++) {
+                x[i].classList.remove("hidden");
+                if (c !== "" && !x[i].classList.contains(c)) {
+                    x[i].classList.add("hidden");
+                }
+            }
+
+            // Cambiar estilos de botones activos
+            let buttons = document.getElementsByClassName("filter-btn");
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("bg-brand-accent", "text-white");
+                buttons[i].classList.add("bg-brand-card", "border", "border-brand-line", "text-slate-300");
+            }
+            event.target.classList.remove("bg-brand-card", "border", "border-brand-line", "text-slate-300");
+            event.target.classList.add("bg-brand-accent", "text-white");
+        }
+    </script>
+    <a href="https://wa.me/5493794140133" target="_blank" aria-label="WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-brand-accent text-white flex items-center justify-center text-2xl shadow-xl shadow-brand-accent/40 hover:bg-brand-accentHover hover:scale-105 transition"><i class="fa-brands fa-whatsapp"></i></a>
+    <script>
+        // Aparición suave al hacer scroll
+        const io = new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
+        document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    </script>
+</body>
+</html>
